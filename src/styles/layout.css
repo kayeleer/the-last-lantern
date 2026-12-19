@@ -1,0 +1,104 @@
+/* Header and tray are siblings of the arena. Only the center column holds cards. */
+.game-shell {
+  --inset: clamp(8px, 1.6vmin, 22px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  grid-template-areas: "header" "arena" "tray";
+  gap: var(--gap);
+  padding: max(var(--inset), env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
+    max(var(--inset), env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 42%, var(--table-raised), var(--table) 65%, var(--table-deep));
+}
+.game-shell > .ambient-canvas { z-index: -1; }
+.game-header { grid-area: header; display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
+.game-arena, .arena {
+  grid-area: arena;
+  min-height: 0; min-width: 0;
+  display: grid;
+  grid-template-columns: clamp(164px, 16vw, 280px) minmax(0,1fr) clamp(142px, 14vw, 240px);
+  grid-template-rows: minmax(0,1fr);
+  grid-template-areas: "hero room deck";
+  gap: var(--gap);
+  align-items: stretch;
+}
+.hero-rail, .deck-rail { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: var(--gap); justify-content: center; }
+.hero-rail { grid-area: hero; }
+.deck-rail { grid-area: deck; }
+.room-stage, .room-grid, .card-grid { grid-area: room; min-height: 0; min-width: 0; }
+.room-stage { display: grid; grid-template: auto minmax(0,1fr) auto / minmax(0,1fr); grid-template-areas: "status" "room" "info"; gap: var(--gap); }
+.room-status { grid-area: status; }
+.room-info { grid-area: info; }
+.room-grid, .card-grid {
+  container-type: size;
+  display: grid;
+  grid-template: minmax(0,1fr) / repeat(4,minmax(0,1fr));
+  place-items: center;
+  gap: var(--gap);
+  perspective: 1100px;
+}
+:is(.room-grid,.card-grid) > :is(.card-pos,.card-slot,.game-card) {
+  width: min(100%, 70cqh, 275px);
+  aspect-ratio: 5/7;
+  min-width: 0;
+  position: relative;
+}
+.action-tray {
+  grid-area: tray;
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--gap);
+  min-height: var(--touch);
+  min-width: 0;
+}
+.action-tray :is(button,[role="button"]), .touch-target { min-width: var(--touch); min-height: var(--touch); }
+.overlay-shell, .modal-overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  background: rgb(0 0 0 / .7);
+  padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+    max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+}
+.modal-shell {
+  width: min(100%, 46rem); max-height: 100%; min-height: 0;
+  padding: clamp(14px, 3vmin, 32px);
+  display: flex; flex-direction: column;
+  gap: var(--gap); overflow: auto;
+  border: 1px solid var(--panel-border); border-radius: var(--panel-radius);
+  color: var(--text); background: var(--panel); box-shadow: 0 24px 90px #0009;
+}
+.modal-body, .overlay-scroll { min-height: 0; overflow: auto; }
+@media (max-width: 1023px) and (min-height: 541px), (orientation: portrait) {
+  .game-arena, .arena {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto minmax(0,1fr);
+    grid-template-areas: "hero deck" "room room";
+  }
+  .hero-rail, .deck-rail { flex-direction: row; align-items: center; justify-content: space-between; }
+  .room-grid, .card-grid { grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); }
+  :is(.room-grid,.card-grid) > :is(.card-pos,.card-slot,.game-card) {
+    width: min(100%, calc((100cqh - var(--gap)) * .355), 270px);
+  }
+  :is(.room-grid,.card-grid) > :nth-child(odd) { justify-self: end; }
+  :is(.room-grid,.card-grid) > :nth-child(even) { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .game-shell { --gap: 8px; --inset: 9px; }
+  .action-tray { flex-wrap: wrap; padding-bottom: 2px; }
+  .action-tray > button { flex: 1 1 auto; }
+  .game-header, .hero-rail, .deck-rail { gap: 6px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .game-shell { --gap: 6px; --inset: 6px; }
+  .game-arena, .arena { grid-template-columns: clamp(80px,14vw,144px) minmax(0,1fr) clamp(68px,11vw,125px); }
+  .hero-rail, .deck-rail { gap: 4px; }
+  .action-tray { flex-wrap: nowrap; }
+}

@@ -1,0 +1,25 @@
+export const TUTORIAL_DECK = [
+  'diamonds-7',
+  'clubs-9',
+  'spades-2',
+  'clubs-8',
+  'hearts-5',
+  'diamonds-4',
+  'spades-6',
+  'clubs-11',
+  'spades-10',
+  'clubs-7',
+  'diamonds-10',
+  'hearts-8',
+  'clubs-3',
+];
+export const TUTORIAL_STEPS = [
+  'Equip ♦7. A fresh weapon can strike any monster.',
+  'Fight ♣9 armed. Your sword prevents 7 damage and sets its cap to 9.',
+  'Fight ♠2 barehanded. Spend 2 HP to keep that cap for ♣8.',
+  'The last card carries over. Fight ♣8 armed for just 1 HP.',
+  'Drink ♥5. Only the first potion in each room heals.',
+  'Choose ♦4 or ♠6. The other card will travel with you.',
+  'Avoid this room before committing. Its four cards go to the bottom.',
+  'You must commit after an Avoid. Equip ♦10 and finish the dungeon.',
+];
